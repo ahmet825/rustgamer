@@ -1,0 +1,5 @@
+# Derleme çıktıları
+/target
+
+# RustGamer CLI'ın yerel yapılandırması (kişiye özeldir, repoya girmemeli)
+.rustgamer.json

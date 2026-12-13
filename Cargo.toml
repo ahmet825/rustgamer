@@ -1,0 +1,70 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pacman-core",
+    "crates/bevy-pacman",
+    "crates/rustgamer-core",
+    "crates/rustgamer-admin",
+    "crates/rustgamer-server",
+    "crates/rustgamer-cli",
+    "crates/rustgamer-challenge-pacman",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.97"
+license = "MIT"
+repository = "https://github.com/example/rustgamer"
+
+[workspace.dependencies]
+pacman-core = { path = "crates/pacman-core", version = "0.1.0" }
+rustgamer-core = { path = "crates/rustgamer-core", version = "0.1.0" }
+rustgamer-challenge-pacman = { path = "crates/rustgamer-challenge-pacman", version = "0.1.0" }
+
+anyhow = "1"
+argon2 = "0.5"
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+rand = "0.9"
+# TLS yok: platform yerelde (http://127.0.0.1) çalışır, ring/aws-lc derlemek gerekmez.
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "fs", "io-util", "signal", "time", "net"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["fs", "trace"] }
+
+bevy = { version = "0.20.1", default-features = false, features = [
+    "std",
+    "multi_threaded",
+    "default_font",
+    "png",
+    "bevy_asset",
+    "bevy_log",
+    "bevy_state",
+    "bevy_window",
+    "bevy_winit",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_sprite",
+    "bevy_sprite_render",
+    "bevy_text",
+    "bevy_image",
+    "bevy_color",
+    "bevy_camera",
+    "bevy_animation",
+    "bevy_material",
+    "bevy_mesh",
+    "bevy_shader",
+    "bevy_curve",
+] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

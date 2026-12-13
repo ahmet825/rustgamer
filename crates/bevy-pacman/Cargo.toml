@@ -1,0 +1,20 @@
+[package]
+name = "bevy-pacman"
+description = "CodeCrafters tarzı Pacman kursu: CLI aracı + Bevy arayüzü, bölüm bölüm talimatlar ve testler."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+pacman-core.workspace = true
+bevy.workspace = true
+clap.workspace = true
+
+[[bin]]
+name = "bevy-pacman"
+path = "src/main.rs"
+
+[dev-dependencies]
+pacman-core.workspace = true

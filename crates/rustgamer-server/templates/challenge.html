@@ -1,0 +1,39 @@
+<section class="detail">
+  <p class="crumb">
+    <a href="/challenges">Challenge'lar</a> <span class="sep">&rsaquo;</span>
+    <span>{{title}}</span>
+  </p>
+
+  <header class="detail-head">
+    <div class="detail-main">
+      <p class="eyebrow">Coding challenge</p>
+      <h1>{{title}}</h1>
+      <p class="lede">{{summary}}</p>
+      {{meta}}
+    </div>
+  </header>
+
+  <div class="detail-body">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>B&ouml;&uuml;mler</h2>
+        <span class="muted small">{{chapter_count}} b&ouml;&uuml;m</span>
+      </div>
+      <ol class="chapter-list">{{chapters}}</ol>
+    </section>
+
+    <aside class="side">
+      {{enroll_box}}
+
+      <div class="panel">
+        <h2>Nas&#305;l &ccedil;al&#305;&#351;&#305;r?</h2>
+        <ol class="mini-steps">
+          <li><strong>Repo kur.</strong> Kay&#305;t olunca sistem GitHub reposunu kurar, starter kodu ve b&ouml;&uuml;m testlerini i&ccedil;ine yazar.</li>
+          <li><strong>Bir kez indir.</strong> <code>rustgamer download</code> repoyu tek seferlik klonlar.</li>
+          <li><strong>&Ccedil;&ouml;z.</strong> Kodunu yaz, <code>cargo test</code> ile dene.</li>
+          <li><strong>G&ouml;nder.</strong> <code>rustgamer submit</code> testleri &ccedil;al&#305;&#351;t&#305;r, b&ouml;&uuml;m ge&ccedil;ilince s&#305;radaki a&ccedil;&#305;l&#305;s&#305;n.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</section>

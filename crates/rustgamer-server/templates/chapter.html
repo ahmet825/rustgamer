@@ -1,0 +1,40 @@
+<section class="detail">
+  <p class="crumb">
+    <a href="/challenges">Challenge'lar</a> &rsaquo;
+    <a href="/challenges/{{challenge_id}}">{{challenge_title}}</a> &rsaquo;
+    <span>B&ouml;&uuml;m {{order}}</span>
+  </p>
+
+  <header class="detail-head">
+    <div class="detail-main">
+      <p class="eyebrow">B&ouml;&uuml;m {{order}} <span class="sep">/</span> {{total}}</p>
+      <h1>{{title}}</h1>
+      <p class="lede">{{summary}}</p>
+      {{files}}
+    </div>
+    <div class="detail-side">
+      {{status_badge}}
+    </div>
+  </header>
+
+  {{locked_notice}}
+
+  <div class="detail-body">
+    <article class="panel prose">
+      <div class="markdown">{{instructions}}</div>
+    </article>
+
+    <aside class="side">
+      <div class="panel sticky">
+        <h2>Testler</h2>
+        <p class="muted small">
+          Bu dosya senin reposunda bulunmaz; <code>submit</code> s&#305;ras&#305;nda
+          sunucu taraf&#305;ndan eklenir.
+        </p>
+        <pre class="code"><code>{{tests_source}}</code></pre>
+      </div>
+    </aside>
+  </div>
+
+  {{pager}}
+</section>

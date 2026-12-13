@@ -1,0 +1,20 @@
+# Derleme çıktıları
+/target
+**/target
+
+# Platform verisi (veritabanı, kurulan repolar)
+/data
+/work
+/data-*
+/work-*
+
+# Challenge içeriğindeki derleme artıkları
+crates/rustgamer-challenge-pacman/content/**/target
+crates/rustgamer-challenge-pacman/content/**/Cargo.lock
+
+# Editör / işletim sistemi
+.DS_Store
+*.swp
+
+# Paketleme çıktıları (winget paketi)
+/dist

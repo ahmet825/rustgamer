@@ -1,0 +1,14 @@
+[package]
+name = "rustgamer-admin"
+description = "Sistem tarafı yerel CLI: GitHub/yerel repo kurar, dosya push eder, klonlar."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true

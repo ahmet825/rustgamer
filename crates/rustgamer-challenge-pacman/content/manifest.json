@@ -1,0 +1,97 @@
+{
+  "id": "pacman",
+  "title": "Klasik Pacman",
+  "summary": "Arcade Pacman'ın ızgara mantığını, hayalet yapay zekâsını ve oyun döngüsünü sıfırdan Rust ile yaz.",
+  "language": "rust",
+  "repo_name": "pacman-challenge",
+  "base_files": [
+    { "source": "project/Cargo.toml", "target": "Cargo.toml" },
+    { "source": "project/README.md", "target": "README.md" },
+    { "source": "project/.gitignore", "target": ".gitignore" },
+    { "source": "project/src/rng.rs", "target": "src/rng.rs" },
+    { "source": "project/tests/smoke.rs", "target": "tests/smoke.rs" }
+  ],
+  "chapters": [
+    {
+      "id": "ch01",
+      "order": 1,
+      "title": "Yönler",
+      "summary": "Dört yönü temsil eden yön tipini ve temel yön mantığını yaz.",
+      "instructions": "chapters/ch01/instructions.md",
+      "tests": "chapters/ch01/tests.rs",
+      "files": [
+        { "source": "chapters/ch01/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch01/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch01/stub/direction.rs", "target": "src/direction.rs" }
+      ]
+    },
+    {
+      "id": "ch02",
+      "order": 2,
+      "title": "Labirent",
+      "summary": "Metin labirentinin ayrıştırılmasını ve ızgara üzerindeki hareketi yaz.",
+      "instructions": "chapters/ch02/instructions.md",
+      "tests": "chapters/ch02/tests.rs",
+      "files": [
+        { "source": "chapters/ch02/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch02/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch02/stub/grid.rs", "target": "src/grid.rs" },
+        { "source": "chapters/ch02/given/level.rs", "target": "src/level.rs" }
+      ]
+    },
+    {
+      "id": "ch03",
+      "order": 3,
+      "title": "Varlıklar",
+      "summary": "Pacman ve hayaletleri, kişilik davranışlarıyla birlikte tanımla.",
+      "instructions": "chapters/ch03/instructions.md",
+      "tests": "chapters/ch03/tests.rs",
+      "files": [
+        { "source": "chapters/ch03/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch03/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch03/stub/entities.rs", "target": "src/entities.rs" },
+        { "source": "chapters/ch03/given/policy.rs", "target": "src/policy.rs" },
+        { "source": "chapters/ch03/given/world.rs", "target": "src/world.rs" }
+      ]
+    },
+    {
+      "id": "ch04",
+      "order": 4,
+      "title": "Hareket ve Puanlama",
+      "summary": "Pacman'ın ızgarada ilerlemesini, yem toplamasını ve puanlamayı yaz.",
+      "instructions": "chapters/ch04/instructions.md",
+      "tests": "chapters/ch04/tests.rs",
+      "files": [
+        { "source": "chapters/ch04/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch04/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch04/stub/movement.rs", "target": "src/movement.rs" }
+      ]
+    },
+    {
+      "id": "ch05",
+      "order": 5,
+      "title": "Hayaletler",
+      "summary": "Hayaletlerin hareketini, hedef seçimini ve korku modunu yaz.",
+      "instructions": "chapters/ch05/instructions.md",
+      "tests": "chapters/ch05/tests.rs",
+      "files": [
+        { "source": "chapters/ch05/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch05/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch05/stub/ai.rs", "target": "src/ai.rs" }
+      ]
+    },
+    {
+      "id": "ch06",
+      "order": 6,
+      "title": "Oyun Döngüsü",
+      "summary": "Oyun döngüsünü, çarpışmaları, canları ve zafer koşulunu tamamla.",
+      "instructions": "chapters/ch06/instructions.md",
+      "tests": "chapters/ch06/tests.rs",
+      "files": [
+        { "source": "chapters/ch06/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch06/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch06/stub/game.rs", "target": "src/game.rs" }
+      ]
+    }
+  ]
+}

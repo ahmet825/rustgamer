@@ -1,0 +1,22 @@
+<section>
+  <div class="page-head">
+    <h1>Panel</h1>
+    <p class="lede">{{greeting}}</p>
+  </div>
+
+  {{enrollments}}
+
+  <div class="panel">
+    <h2>GitHub jetonu</h2>
+    <p class="muted">
+      Repo kurulurken <code>gh</code> bu jetonu kullanır. Bo&scaron; bırak&#305;rsan
+      <code>gh auth login</code> ile giriş yapm&#305;&#351; olunan hesap kullan&#305;l&#305;r.
+    </p>
+    <form class="form inline" method="post" action="/account/github-token">
+      <input type="password" name="github_token" placeholder="ghp_..." value="{{github_token_set}}">
+      <button class="btn" type="submit">Kaydet</button>
+    </form>
+  </div>
+
+  {{install_panel}}
+</section>

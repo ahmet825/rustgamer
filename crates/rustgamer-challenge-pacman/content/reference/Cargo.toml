@@ -1,0 +1,21 @@
+[package]
+name = "pacman-challenge"
+version = "0.1.0"
+edition = "2021"
+description = "RustGamer - Klasik Pacman coding challenge (referans uygulama)"
+license = "MIT"
+publish = false
+
+# Bu paket, üstteki RustGamer çalışma alanına bağlı olmadan tek başına
+# derlenebilsin diye boş bir çalışma alanı tanımlanır.
+[workspace]
+
+[lib]
+name = "pacman_challenge"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pacman"
+path = "src/main.rs"
+
+[dependencies]

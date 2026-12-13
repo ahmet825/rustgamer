@@ -1,0 +1,25 @@
+[package]
+name = "rustgamer-server"
+description = "RustGamer platform sunucusu: web sayfaları, JSON API, repo kurulumu ve bölüm değerlendirmesi."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rustgamer-core.workspace = true
+rustgamer-challenge-pacman.workspace = true
+anyhow.workspace = true
+argon2.workspace = true
+axum.workspace = true
+chrono.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+
+[lints.rust]
+missing_docs = "warn"

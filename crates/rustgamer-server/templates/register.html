@@ -1,0 +1,18 @@
+<section class="narrow">
+  <h1>Kayıt ol</h1>
+  <p class="lede">E-posta ve parola ile hesap oluştur. Parolan Argon2 ile özetlenir.</p>
+  <form class="card form" method="post" action="/register">
+    <label>Görünen ad
+      <input type="text" name="display_name" required value="{{display_name}}" placeholder="Ada Yılmaz">
+    </label>
+    <label>E-posta
+      <input type="email" name="email" required autocomplete="username" value="{{email}}">
+    </label>
+    <label>Parola
+      <input type="password" name="password" required minlength="8" autocomplete="new-password">
+    </label>
+    {{error}}
+    <button class="btn primary" type="submit">Hesap oluştur</button>
+  </form>
+  <p class="muted">Zaten hesabın var mı? <a href="/login">Giriş yap</a></p>
+</section>
