@@ -1,0 +1,8 @@
+# Satır sonları depoda LF olarak tutulur (Windows geliştiriciler için).
+* text=auto eol=lf
+
+# İkili dosyalar
+*.exe binary
+*.zip binary
+*.png binary
+*.pdf binary
