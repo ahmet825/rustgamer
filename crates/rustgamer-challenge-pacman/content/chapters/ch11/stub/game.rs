@@ -1,17 +1,18 @@
-//! Oyun döngüsü: adım orkestrasyonu, çarpışmalar, canlar ve menzil geçişi.
+//! Oyun döngüsü: adım orkestrasyonu.
 //!
-//! GÖREV: `step`, `resolve_collisions` ve `check_level_complete` gövdelerini
-//! uygula.
+//! `Game` ince bir sarmalayıcıdır; tüm durum `World` içinde yaşar. `step`
+//! bu durumu bir tik ilerletir ve adımda gerçekleşen olayları döndürür.
+//!
+//! GÖREV: `step` metodunun gövdesini uygula.
 
 use crate::ai::move_ghosts;
+use crate::collision::{check_level_complete, resolve_collisions};
 use crate::direction::Direction;
 use crate::entities::GhostMode;
-use crate::movement::{add_score, move_pacman, GHOST_POINTS};
+use crate::movement::move_pacman;
 use crate::world::{Event, Phase, World};
 
 /// Oyunun tam durumunu taşıyan cephe (facade).
-///
-/// `Game` ince bir sarmalayıcıdır; tün durum [`World`] içinde yaşar.
 #[derive(Debug, Clone)]
 pub struct Game {
     world: World,
@@ -35,7 +36,7 @@ impl Game {
     /// Sıra: korku sayacı → Pacman hareketi → hayalet hareketi → çarpışmalar →
     /// menzil kontrolü.
     pub fn step(&mut self, input: Direction) -> Vec<Event> {
-        todo!("Bölüm 6: step gövdesini uygula")
+        todo!("Bölüm 11: step gövdesini uygula")
     }
 
     /// Oyun durumu.
@@ -92,20 +93,4 @@ impl std::ops::Deref for Game {
     fn deref(&self) -> &World {
         &self.world
     }
-}
-
-/// Çarpışmaları çözer.
-///
-/// Korku modundaki hayalet yenir (200 puan). Evine dönmeye çalışan hayalet
-/// dokunmaz. Diğer durumlarda Pacman bir can kaybeder; canlar biterse oyun
-/// biter, kalmışsa konumlar başlangıca döner.
-pub fn resolve_collisions(world: &mut World, events: &mut Vec<Event>) {
-    todo!("Bölüm 6: resolve_collisions gövdesini uygula")
-}
-
-/// Menzilde toplanacak bir şey kalmadıysa sonraki menzile geçilir.
-///
-/// Son menzil de bittiyse oyun kazanılmış olur.
-pub fn check_level_complete(world: &mut World, events: &mut Vec<Event>) {
-    todo!("Bölüm 6: check_level_complete gövdesini uygula")
 }

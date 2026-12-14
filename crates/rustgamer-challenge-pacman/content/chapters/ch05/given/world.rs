@@ -4,8 +4,9 @@
 //! döngüsü modülleri bu durumu değiştirir.
 
 use crate::entities::{Ghost, GhostMode, GhostPersonality, Pacman};
-use crate::grid::{GridPos, Maze};
+use crate::grid::GridPos;
 use crate::level::{Level, LevelSet};
+use crate::maze::Maze;
 use crate::rng::Rng;
 
 /// Saniyedeki oyun tik sayısı.

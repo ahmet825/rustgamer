@@ -22,7 +22,7 @@ pub enum GhostMode {
 impl GhostMode {
     /// Hayalet şu an korku modunda mı?
     pub fn is_frightened(self) -> bool {
-        // TODO: Bölüm 3: is_frightened gövdesini uygula
+        // TODO: Bölüm 5: is_frightened gövdesini uygula
         todo!()
     }
 }
@@ -53,19 +53,19 @@ impl GhostPersonality {
     ///
     /// `K` kırmızı (Blinky), `P` pembe (Pinky), `M` mavi (Inky), `T` turuncu (Clyde).
     pub fn from_char(ch: char) -> Option<Self> {
-        // TODO: Bölüm 3: from_char gövdesini uygula
+        // TODO: Bölüm 5: from_char gövdesini uygula
         todo!()
     }
 
     /// Kişiliğin menzil metnindeki karakteri.
     pub fn char(self) -> char {
-        // TODO: Bölüm 3: char gövdesini uygula
+        // TODO: Bölüm 5: char gövdesini uygula
         todo!()
     }
 
     /// Hayaletin günlük adı.
     pub fn name(self) -> &'static str {
-        // TODO: Bölüm 3: name gövdesini uygula
+        // TODO: Bölüm 5: name gövdesini uygula
         todo!()
     }
 
@@ -73,7 +73,7 @@ impl GhostPersonality {
     ///
     /// Blinky sağ üst, Pinky sol üst, Inky sağ alt, Clyde sol alt köşeyi hedefler.
     pub fn scatter_target(self, width: i32, height: i32) -> GridPos {
-        // TODO: Bölüm 3: scatter_target gövdesini uygula
+        // TODO: Bölüm 5: scatter_target gövdesini uygula
         todo!()
     }
 
@@ -86,12 +86,12 @@ impl GhostPersonality {
     /// * Clyde'nin "yaklaşınca kaç" davranışı kendi konumuna bağlı olduğu için
     ///   `ai` modülünde uygulanır.
     pub fn chase_target(self, pacman: GridPos, blinky_pos: GridPos) -> GridPos {
-        todo!("Bölüm 3: chase_target gövdesini uygula")
+        todo!("Bölüm 5: chase_target gövdesini uygula")
     }
 
     /// Birim tikte kat edilen hücre sayısı (yüksek = hızlı).
     pub fn speed(self) -> f32 {
-        // TODO: Bölüm 3: speed gövdesini uygula
+        // TODO: Bölüm 5: speed gövdesini uygula
         todo!()
     }
 }

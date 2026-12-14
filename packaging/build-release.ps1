@@ -14,7 +14,7 @@ param(
     [switch]$UpdateManifest,
     [switch]$SkipBuild,
     [switch]$Offline,
-    [string]$ReleaseBaseUrl = 'https://github.com/example/rustgamer'
+    [string]$ReleaseBaseUrl = 'https://github.com/ahmet825/rustgamer'
 )
 
 $ErrorActionPreference = 'Stop'

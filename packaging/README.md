@@ -6,8 +6,8 @@ da yapılabilir.
 
 ## 0. Gerçek depo adresini işle
 
-Manifestlerde `https://github.com/example/rustgamer` yer tutucusu vardır.
-Gerçek adresi tek komutta yaz:
+Manifestlerdeki depo adresi `https://github.com/ahmet825/rustgamer` olarak
+kuruludur. Farklı bir depoya taşıyacaksanız:
 
 ```powershell
 .\packaging\set-repo-url.ps1 -RepoUrl "https://github.com/<kullanici>/rustgamer" -UpdateCargoToml

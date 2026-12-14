@@ -44,6 +44,9 @@ cargo build --release --workspace
 
 ### winget paketi
 
+Kaynak: <https://github.com/ahmet825/rustgamer> — release:
+<https://github.com/ahmet825/rustgamer/releases/tag/v0.1.0>
+
 `packaging/winget-pkgs/` klasörü, [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs)
 deposundaki manifest ağacını birebir yansıtır (version + installer + locale).
 `packaging/build-release.ps1` ise winget'e yüklenebilir paketi üretir:
