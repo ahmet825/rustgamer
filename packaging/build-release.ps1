@@ -65,14 +65,35 @@ if ($UpdateManifest) {
     $versionDir = Join-Path $manifestRoot $Version
     if (-not (Test-Path $versionDir)) { throw "manifest klasörü yok: $versionDir" }
 
+    $installerUrl = "$releaseBaseUrl/releases/download/v$Version/$zipName"
+
     Say "manifest güncelleniyor: $versionDir"
     $files = Get-ChildItem $versionDir -Filter '*.yaml' -File
     foreach ($file in $files) {
-        $content = Get-Content -Raw -Encoding UTF8 $file.FullName
-        $content = $content -replace '(?m)^PackageVersion: .*$', "PackageVersion: $Version"
-        $content = $content -replace '(?m)^  InstallerSha256: .*$', "  InstallerSha256: $hash"
-        $content = $content -replace '(?m)^  InstallerUrl: .*/v[0-9.]+/[^ ]+$', "  InstallerUrl: $releaseBaseUrl/releases/download/v$Version/$zipName"
-        [System.IO.File]::WriteAllText($file.FullName, $content, (New-Object System.Text.UTF8Encoding($false)))
+        # Satır bazlı güncelleme: yalnızca hedeflenen anahtarlar değişir,
+        # diğer satırlar (ManifestType, DefaultLocale ...) olduğu gibi kalır.
+        $lines = [System.IO.File]::ReadAllLines($file.FullName)
+        $before = ($lines -join "`n")
+
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            $line = $lines[$i]
+            if ($line -match '^PackageVersion:') { $lines[$i] = "PackageVersion: $Version" }
+            elseif ($line -match '^  InstallerSha256:') { $lines[$i] = "  InstallerSha256: $hash" }
+            elseif ($line -match '^  InstallerUrl:') { $lines[$i] = "  InstallerUrl: $installerUrl" }
+        }
+
+        $after = ($lines -join "`n")
+        if ($before -eq $after) { continue }
+
+        # Güvenlik kontrolü: manifest yapısı bozulmadı mı?
+        $typeLine = $lines | Where-Object { $_ -match '^ManifestType:' } | Select-Object -First 1
+        if (-not $typeLine) { throw "$($file.Name): ManifestType satırı kayboldu" }
+        $type = ($typeLine -split ':', 2)[1].Trim()
+        if ($type -notin @('version', 'installer', 'defaultLocale', 'locale')) {
+            throw "$($file.Name): geçersiz ManifestType '$type'"
+        }
+
+        [System.IO.File]::WriteAllText($file.FullName, ($after + "`n"), (New-Object System.Text.UTF8Encoding($false)))
         Say "  güncellendi: $($file.Name)"
     }
     Say "InstallerSha256: $hash"

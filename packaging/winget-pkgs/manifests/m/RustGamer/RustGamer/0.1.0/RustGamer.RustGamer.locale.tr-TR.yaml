@@ -2,12 +2,12 @@ PackageIdentifier: RustGamer.RustGamer
 PackageVersion: 0.1.0
 PackageLocale: tr-TR
 Publisher: RustGamer
-PublisherUrl: https://github.com/ahmet825/loopsmith
-PublisherSupportUrl: https://github.com/ahmet825/loopsmith/issues
+PublisherUrl: https://github.com/ahmet825/rustgamer
+PublisherSupportUrl: https://github.com/ahmet825/rustgamer/issues
 PackageName: RustGamer CLI
-PackageUrl: https://github.com/ahmet825/loopsmith
+PackageUrl: https://github.com/ahmet825/rustgamer
 License: MIT
-LicenseUrl: https://github.com/ahmet825/loopsmith/blob/main/LICENSE
+LicenseUrl: https://github.com/ahmet825/rustgamer/blob/main/LICENSE
 ShortDescription: "RustGamer öğrenci CLI'sı: starter kodu indir, ilerleme bildir, çözüm gönder."
 Description: |-
   RustGamer, klasik Pacman coding challenge'ı için bir öğrenci platformudur.

@@ -3,7 +3,7 @@ PackageVersion: 0.1.0
 Installers:
 - Architecture: x64
   InstallerType: zip
-  InstallerUrl: https://github.com/ahmet825/loopsmith/releases/download/v0.1.0/rustgamer-cli-x86_64-pc-windows-msvc.zip
+  InstallerUrl: https://github.com/ahmet825/rustgamer/releases/download/v0.1.0/rustgamer-cli-x86_64-pc-windows-msvc.zip
   InstallerSha256: 8dc456fe8bd7bf56677fcfc1828e66004487005bafd0678f81e31214cad1a471
   NestedInstallerType: portable
   NestedInstallerFiles:
