@@ -38,7 +38,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $pkgsRoot = Join-Path $root 'packaging\winget-pkgs'
 if (-not $ZipPath) { $ZipPath = Join-Path $root "dist\rustgamer-cli-x86_64-pc-windows-msvc.zip" }
 if (-not $ManifestRoot) {
-    $ManifestRoot = Join-Path $pkgsRoot "manifests\m\$Publisher\$Package\$Version"
+    $ManifestRoot = Join-Path $pkgsRoot "manifests\r\$Publisher\$Package\$Version"
 }
 
 function Say($msg) { Write-Host "==> $msg" }

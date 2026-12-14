@@ -48,7 +48,7 @@ pub fn render(template: &str, vars: &[(&str, String)]) -> String {
 /// Markdown kaynağını basit HTML'e çevirir.
 ///
 /// Desteklenenler: başlıklar, listeler, kod blokları, alıntılar, yatay çizgi,
-/// paragraflar ve satır içi `kod`, **kalın**, *italik*, [bağlantı](url).
+/// tablolar, paragraflar ve satır içi `kod`, **kalın**, *italik*, [bağlantı](url).
 ///
 /// Satırlar kaydırılmış metinlerde listelerin sürekli numaralanmasını ve
 /// madde işaretlerinin her satırda yeniden başlamasını engeller: madde
@@ -60,7 +60,11 @@ pub fn markdown_to_html(source: &str) -> String {
     let mut paragraph: Vec<String> = Vec::new();
     let mut list: Option<List> = None;
 
-    for line in source.lines() {
+    let lines: Vec<&str> = source.lines().collect();
+    let mut index = 0usize;
+
+    while index < lines.len() {
+        let line = lines[index];
         let trimmed = line.trim();
 
         if trimmed.starts_with("```") {
@@ -89,18 +93,61 @@ pub fn markdown_to_html(source: &str) -> String {
                 }
                 code_open = true;
             }
+            index += 1;
             continue;
         }
 
         if code_open {
             out.push_str(&esc(line));
             out.push('\n');
+            index += 1;
+            continue;
+        }
+
+        // Tablo: `| hücre | hücre |` + ayırıcı satırı (`|---|---|`).
+        if trimmed.starts_with('|')
+            && index + 1 < lines.len()
+            && is_table_separator(lines[index + 1].trim())
+        {
+            flush_paragraph(&mut paragraph, &mut out);
+            flush_list(&mut list, &mut out);
+
+            let header = parse_table_row(trimmed);
+            index += 2;
+            let mut rows: Vec<Vec<String>> = Vec::new();
+            while index < lines.len() {
+                let row = lines[index].trim();
+                if !row.starts_with('|') {
+                    break;
+                }
+                rows.push(parse_table_row(row));
+                index += 1;
+            }
+
+            out.push_str("<div class=\"table-wrap\"><table><thead><tr>");
+            for cell in &header {
+                out.push_str("<th>");
+                out.push_str(&inline(cell));
+                out.push_str("</th>");
+            }
+            out.push_str("</tr></thead><tbody>");
+            for row in &rows {
+                out.push_str("<tr>");
+                for cell in row {
+                    out.push_str("<td>");
+                    out.push_str(&inline(cell));
+                    out.push_str("</td>");
+                }
+                out.push_str("</tr>");
+            }
+            out.push_str("</tbody></table></div>\n");
             continue;
         }
 
         if trimmed.is_empty() {
             flush_paragraph(&mut paragraph, &mut out);
             flush_list(&mut list, &mut out);
+            index += 1;
             continue;
         }
 
@@ -110,6 +157,7 @@ pub fn markdown_to_html(source: &str) -> String {
             out.push_str("<h4>");
             out.push_str(&inline(rest));
             out.push_str("</h4>\n");
+            $index += 1;
             continue;
         }
         if let Some(rest) = trimmed.strip_prefix("### ") {
@@ -118,6 +166,7 @@ pub fn markdown_to_html(source: &str) -> String {
             out.push_str("<h3>");
             out.push_str(&inline(rest));
             out.push_str("</h3>\n");
+            $index += 1;
             continue;
         }
         if let Some(rest) = trimmed.strip_prefix("## ") {
@@ -126,6 +175,7 @@ pub fn markdown_to_html(source: &str) -> String {
             out.push_str("<h2>");
             out.push_str(&inline(rest));
             out.push_str("</h2>\n");
+            $index += 1;
             continue;
         }
         if let Some(rest) = trimmed.strip_prefix("# ") {
@@ -134,6 +184,7 @@ pub fn markdown_to_html(source: &str) -> String {
             out.push_str("<h1>");
             out.push_str(&inline(rest));
             out.push_str("</h1>\n");
+            $index += 1;
             continue;
         }
 
@@ -141,6 +192,7 @@ pub fn markdown_to_html(source: &str) -> String {
             flush_paragraph(&mut paragraph, &mut out);
             flush_list(&mut list, &mut out);
             out.push_str("<hr>\n");
+            $index += 1;
             continue;
         }
 
@@ -150,6 +202,7 @@ pub fn markdown_to_html(source: &str) -> String {
             out.push_str("<blockquote>");
             out.push_str(&inline(rest));
             out.push_str("</blockquote>\n");
+            $index += 1;
             continue;
         }
 
@@ -177,6 +230,7 @@ pub fn markdown_to_html(source: &str) -> String {
             if let Some(list) = list.as_mut() {
                 list.items.push(inline(text));
             }
+            $index += 1;
             continue;
         }
 
@@ -186,6 +240,7 @@ pub fn markdown_to_html(source: &str) -> String {
             if let Some(item) = list.items.last_mut() {
                 item.push(' ');
                 item.push_str(&inline(trimmed));
+                $index += 1;
                 continue;
             }
         }
@@ -288,6 +343,7 @@ fn inline(text: &str) -> String {
                 out.push_str(&esc(&inner));
                 out.push_str("</code>");
                 i = end + 1;
+                $index += 1;
                 continue;
             }
         }
@@ -299,6 +355,7 @@ fn inline(text: &str) -> String {
                 out.push_str(&inline(&inner));
                 out.push_str("</strong>");
                 i = end + 2;
+                $index += 1;
                 continue;
             }
         }
@@ -310,6 +367,7 @@ fn inline(text: &str) -> String {
                 out.push_str(&inline(&inner));
                 out.push_str("</em>");
                 i = end + 1;
+                $index += 1;
                 continue;
             }
         }
@@ -326,6 +384,7 @@ fn inline(text: &str) -> String {
                             inline(&label)
                         ));
                         i = end + 1;
+                        $index += 1;
                         continue;
                     }
                 }
