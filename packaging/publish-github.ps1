@@ -58,8 +58,10 @@ function Invoke-Gh {
     )
     $params = @{ Method = $Method; Uri = $Uri; Headers = $headers; UseBasicParsing = $true; ErrorAction = 'Stop' }
     if ($null -ne $Body) {
-        $params['Body'] = ($Body | ConvertTo-Json -Depth 12)
-        $params['ContentType'] = 'application/json'
+        # Gövde UTF-8 bayt olarak gönderilir; aksi halde Türkçe karakterler bozulur.
+        $json = $Body | ConvertTo-Json -Depth 12
+        $params['Body'] = [System.Text.Encoding]::UTF8.GetBytes($json)
+        $params['ContentType'] = 'application/json; charset=utf-8'
     }
     if ($InFile) {
         $params['InFile'] = $InFile
