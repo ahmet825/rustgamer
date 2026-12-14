@@ -28,69 +28,134 @@
     {
       "id": "ch02",
       "order": 2,
-      "title": "Labirent",
-      "summary": "Metin labirentinin ayrıştırılmasını ve ızgara üzerindeki hareketi yaz.",
+      "title": "Izgara",
+      "summary": "Hücre koordinatlarını ve karo tiplerini tanımla.",
       "instructions": "chapters/ch02/instructions.md",
       "tests": "chapters/ch02/tests.rs",
       "files": [
         { "source": "chapters/ch02/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch02/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch02/stub/grid.rs", "target": "src/grid.rs" },
-        { "source": "chapters/ch02/given/level.rs", "target": "src/level.rs" }
+        { "source": "chapters/ch02/stub/grid.rs", "target": "src/grid.rs" }
       ]
     },
     {
       "id": "ch03",
       "order": 3,
-      "title": "Varlıklar",
-      "summary": "Pacman ve hayaletleri, kişilik davranışlarıyla birlikte tanımla.",
+      "title": "Labirent Okuma",
+      "summary": "Metin satırlarından oyun alanını çözümle.",
       "instructions": "chapters/ch03/instructions.md",
       "tests": "chapters/ch03/tests.rs",
       "files": [
         { "source": "chapters/ch03/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch03/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch03/stub/entities.rs", "target": "src/entities.rs" },
-        { "source": "chapters/ch03/given/policy.rs", "target": "src/policy.rs" },
-        { "source": "chapters/ch03/given/world.rs", "target": "src/world.rs" }
+        { "source": "chapters/ch03/stub/maze.rs", "target": "src/maze.rs" },
+        { "source": "chapters/ch03/given/level.rs", "target": "src/level.rs" }
       ]
     },
     {
       "id": "ch04",
       "order": 4,
-      "title": "Hareket ve Puanlama",
-      "summary": "Pacman'ın ızgarada ilerlemesini, yem toplamasını ve puanlamayı yaz.",
+      "title": "Labirent Gezinme",
+      "summary": "Labirentte karo sorgulama, yürünebilirlik ve tünel sarmasını yaz.",
       "instructions": "chapters/ch04/instructions.md",
       "tests": "chapters/ch04/tests.rs",
       "files": [
         { "source": "chapters/ch04/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch04/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch04/stub/movement.rs", "target": "src/movement.rs" }
+        { "source": "chapters/ch04/stub/maze_ops.rs", "target": "src/maze_ops.rs" }
       ]
     },
     {
       "id": "ch05",
       "order": 5,
-      "title": "Hayaletler",
-      "summary": "Hayaletlerin hareketini, hedef seçimini ve korku modunu yaz.",
+      "title": "Varlıklar",
+      "summary": "Pacman ve hayaletleri, kişilik davranışlarıyla birlikte tanımla.",
       "instructions": "chapters/ch05/instructions.md",
       "tests": "chapters/ch05/tests.rs",
       "files": [
         { "source": "chapters/ch05/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch05/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch05/stub/ai.rs", "target": "src/ai.rs" }
+        { "source": "chapters/ch05/stub/entities.rs", "target": "src/entities.rs" },
+        { "source": "chapters/ch05/given/policy.rs", "target": "src/policy.rs" },
+        { "source": "chapters/ch05/given/world.rs", "target": "src/world.rs" }
       ]
     },
     {
       "id": "ch06",
       "order": 6,
-      "title": "Oyun Döngüsü",
-      "summary": "Oyun döngüsünü, çarpışmaları, canları ve zafer koşulunu tamamla.",
+      "title": "Korku Modu",
+      "summary": "Güçlendirici yem yendiğinde hayaletleri korku moduna al.",
       "instructions": "chapters/ch06/instructions.md",
       "tests": "chapters/ch06/tests.rs",
       "files": [
         { "source": "chapters/ch06/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch06/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch06/stub/game.rs", "target": "src/game.rs" }
+        { "source": "chapters/ch06/stub/fright.rs", "target": "src/fright.rs" }
+      ]
+    },
+    {
+      "id": "ch07",
+      "order": 7,
+      "title": "Puanlama",
+      "summary": "Yem toplama, puan ekleme ve ekstra hayat kuralını yaz.",
+      "instructions": "chapters/ch07/instructions.md",
+      "tests": "chapters/ch07/tests.rs",
+      "files": [
+        { "source": "chapters/ch07/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch07/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch07/stub/scoring.rs", "target": "src/scoring.rs" }
+      ]
+    },
+    {
+      "id": "ch08",
+      "order": 8,
+      "title": "Hareket",
+      "summary": "Pacman'ın ızgarada ilerlemesini ve yön değiştirmesini yaz.",
+      "instructions": "chapters/ch08/instructions.md",
+      "tests": "chapters/ch08/tests.rs",
+      "files": [
+        { "source": "chapters/ch08/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch08/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch08/stub/movement.rs", "target": "src/movement.rs" }
+      ]
+    },
+    {
+      "id": "ch09",
+      "order": 9,
+      "title": "Hayalet Zekâsı",
+      "summary": "Hayaletlerin hedef seçimini, yön kararını ve hareketini yaz.",
+      "instructions": "chapters/ch09/instructions.md",
+      "tests": "chapters/ch09/tests.rs",
+      "files": [
+        { "source": "chapters/ch09/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch09/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch09/stub/ai.rs", "target": "src/ai.rs" }
+      ]
+    },
+    {
+      "id": "ch10",
+      "order": 10,
+      "title": "Çarpışma ve Zafer",
+      "summary": "Hayalet çarpışmalarını, canları ve menzil geçişini yaz.",
+      "instructions": "chapters/ch10/instructions.md",
+      "tests": "chapters/ch10/tests.rs",
+      "files": [
+        { "source": "chapters/ch10/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch10/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch10/stub/collision.rs", "target": "src/collision.rs" }
+      ]
+    },
+    {
+      "id": "ch11",
+      "order": 11,
+      "title": "Oyun Döngüsü",
+      "summary": "Oyunu bir tik ilerleten `Game` cephe katmanını tamamla.",
+      "instructions": "chapters/ch11/instructions.md",
+      "tests": "chapters/ch11/tests.rs",
+      "files": [
+        { "source": "chapters/ch11/lib.rs", "target": "src/lib.rs" },
+        { "source": "chapters/ch11/main.rs", "target": "src/main.rs" },
+        { "source": "chapters/ch11/stub/game.rs", "target": "src/game.rs" }
       ]
     }
   ]

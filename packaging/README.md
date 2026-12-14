@@ -37,6 +37,19 @@ Betik:
 
 ## 2. GitHub'a release yükle
 
+Adım 2-4 tek komutla da yapılabilir:
+
+```powershell
+$env:GH_TOKEN = "<kişisel erişim jetonu>"
+.\packaging\publish-github.ps1 -Version 0.1.0
+```
+
+Betik: depoyu oluşturur, `v<Version>` etiketli release'i oluşturur, ZIP'i
+release'a yükler, winget-pkgs'ı fork'lar, manifest dosyalarını fork'taki dala
+yükler ve pull request'i açar. Jeton hiçbir dosyaya yazılmaz.
+
+Elle yapılacaksa:
+
 1. <https://github.com/<kullanici>/rustgamer> deposunu oluşturun (kodu yükleyin:
    `git init`, `git remote add origin ...`, `git push`).
 2. Depoda **Releases → New release** bölümüne girin.

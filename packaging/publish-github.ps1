@@ -12,6 +12,11 @@
 #
 # Jeton sadece bellekte tutulur; hiçbir dosyaya yazılmaz.
 # Gerekli jeton yetkileri: repo (contents) + pull_request.
+#
+# Not: Release ve PR gövdeleri ASCII (İngilizce) tutulur. Windows
+# PowerShell 5.1, JSON gövdelerindeki Türkçe karakterleri iki kez kodluyor;
+# yerelleştirilmiş metin tr-TR locale manifest dosyasında yer alır
+# (base64 olarak yüklendiği için bozulmaz).
 
 [CmdletBinding()]
 param(
@@ -67,23 +72,36 @@ function Invoke-Gh {
         $params['InFile'] = $InFile
         $params['ContentType'] = $ContentType
     }
-    try {
-        $response = Invoke-WebRequest @params
-        if ($response.Content) { return $response.Content | ConvertFrom-Json }
-        return $null
-    }
-    catch {
-        $message = $_.Exception.Message
+
+    # Büyük depolarda (winget-pkgs) API ara sıra 5xx döner; yeniden denenir.
+    $attempts = 5
+    for ($attempt = 1; $attempt -le $attempts; $attempt++) {
         try {
-            $stream = $_.Exception.Response.GetResponseStream()
-            $reader = New-Object System.IO.StreamReader($stream)
-            $raw = $reader.ReadToEnd()
-            if ($raw) {
-                $parsed = $raw | ConvertFrom-Json
-                if ($parsed.message) { $message = $parsed.message }
+            $response = Invoke-WebRequest @params
+            if ($response.Content) { return $response.Content | ConvertFrom-Json }
+            return $null
+        }
+        catch {
+            $status = 0
+            $message = $_.Exception.Message
+            try { $status = [int]$_.Exception.Response.StatusCode } catch { }
+            try {
+                $stream = $_.Exception.Response.GetResponseStream()
+                $reader = New-Object System.IO.StreamReader($stream)
+                $raw = $reader.ReadToEnd()
+                if ($raw) {
+                    $parsed = $raw | ConvertFrom-Json
+                    if ($parsed.message) { $message = $parsed.message }
+                }
+            } catch { }
+            $serverError = $status -ge 500
+            if ($serverError -and $attempt -lt $attempts) {
+                Say "  sunucu hatası ($status), tekrar deneniyor ($attempt/$attempts)"
+                Start-Sleep -Seconds (6 * $attempt)
+                continue
             }
-        } catch { }
-        Fail "$Method $Uri -> $message"
+            Fail "$Method $Uri -> $status $message"
+        }
     }
 }
 
@@ -119,20 +137,32 @@ if (-not $SkipRelease) {
     $hash = (Get-FileHash -Algorithm SHA256 -Path $ZipPath).Hash.ToLower()
     Say "release hazırlanıyor: v$Version ($hash)"
 
-    $release = Invoke-Gh -Method 'POST' -Uri "https://api.github.com/repos/$Owner/$Repo/releases" -Body @{
-        tag_name         = "v$Version"
-        target_commitish = 'main'
-        name             = "RustGamer CLI $Version"
-        body             = "RustGamer öğrenci CLI'sı. Kurulum: ``winget install --id RustGamer.RustGamer -e``"
-        draft            = $false
-        prerelease       = $false
+    # Aynı etiketli release varsa yeniden kullanılır.
+    $release = $null
+    try { $release = Invoke-Gh -Method 'GET' -Uri "https://api.github.com/repos/$Owner/$Repo/releases/tags/v$Version" } catch { $release = $null }
+    if (-not $release) {
+        $release = Invoke-Gh -Method 'POST' -Uri "https://api.github.com/repos/$Owner/$Repo/releases" -Body @{
+            tag_name         = "v$Version"
+            target_commitish = 'main'
+            name             = "RustGamer CLI $Version"
+            body             = "RustGamer student CLI.`n`nInstall: ``winget install --id RustGamer.RustGamer -e``"
+            draft            = $false
+            prerelease       = $false
+        }
+    } else {
+        Say "release zaten var, yeniden kullanılıyor"
     }
 
     $assetName = Split-Path -Leaf $ZipPath
-    $uploadUri = $release.upload_url -replace '\{.*\}$', ''
-    $uploadUri = "$uploadUri`?name=$assetName"
-    Say "varlık yükleniyor: $assetName"
-    Invoke-Gh -Method 'POST' -Uri $uploadUri -InFile $ZipPath -ContentType 'application/zip' | Out-Null
+    $existingAsset = $release.assets | Where-Object { $_.name -eq $assetName } | Select-Object -First 1
+    if ($existingAsset) {
+        Say "varlık zaten yüklü: $assetName"
+    } else {
+        $uploadUri = $release.upload_url -replace '\{.*\}$', ''
+        $uploadUri = "$uploadUri`?name=$assetName"
+        Say "varlık yükleniyor: $assetName"
+        Invoke-Gh -Method 'POST' -Uri $uploadUri -InFile $ZipPath -ContentType 'application/zip' | Out-Null
+    }
     Say "release hazır: $($release.html_url)"
 }
 
@@ -156,41 +186,66 @@ if (-not $SkipPr) {
     $files = Get-ChildItem $ManifestRoot -Filter '*.yaml' -File
     if ($files.Count -eq 0) { Fail "manifest dosyası bulunamadı: $ManifestRoot" }
 
-    $ref = Invoke-Gh -Method 'GET' -Uri "https://api.github.com/repos/$Owner/winget-pkgs/git/ref/heads/master"
-    $sha = $ref.object.sha
-    Say "dal oluşturuluyor: $Branch"
+    $forkInfo = Invoke-Gh -Method 'GET' -Uri "https://api.github.com/repos/$Owner/winget-pkgs"
+    $defaultBranch = $forkInfo.default_branch
+    if (-not $defaultBranch) { $defaultBranch = 'master' }
+
+    # Fork büyük depoda birkaç dakika hazırlanabiliyor; ref alınana kadar bekle.
+    $sha = $null
+    for ($i = 0; $i -lt 20 -and -not $sha; $i++) {
+        try {
+            $ref = Invoke-Gh -Method 'GET' -Uri "https://api.github.com/repos/$Owner/winget-pkgs/git/ref/heads/$defaultBranch"
+            $sha = $ref.object.sha
+        } catch {
+            Say "dal referansı henüz hazır değil, tekrar deneniyor ($($i + 1))"
+            Start-Sleep -Seconds 6
+        }
+    }
+    if (-not $sha) { Fail "fork dal referansı alınamadı" }
+
+    $targetBranch = $Branch
+    Say "dal oluşturuluyor: $targetBranch"
     try {
         Invoke-Gh -Method 'POST' -Uri "https://api.github.com/repos/$Owner/winget-pkgs/git/refs" -Body @{
-            ref = "refs/heads/$Branch"
+            ref = "refs/heads/$targetBranch"
             sha = $sha
         } | Out-Null
     } catch {
-        Say "dal zaten var, yeniden kullanılıyor"
+        Say "dal oluşturulamadı, varsayılan dal kullanılacak: $defaultBranch"
+        $targetBranch = $defaultBranch
     }
 
     $target = $ManifestRoot.Substring($pkgsRoot.Length + 1) -replace '\\', '/'
     foreach ($file in $files) {
         $content = [System.IO.File]::ReadAllBytes($file.FullName)
         $b64 = [Convert]::ToBase64String($content)
-        Say "yükleniyor: $target/$($file.Name)"
-        Invoke-Gh -Method 'PUT' -Uri "https://api.github.com/repos/$Owner/winget-pkgs/contents/$target/$($file.Name)" -Body @{
-            message = "New package: $Publisher.$Package $Version"
-            content = $b64
-            branch  = $Branch
-        } | Out-Null
+        $path = "$target/$($file.Name)"
+        Say "yükleniyor: $path"
+
+        # Dosya varsa (önceki deneme) sha ile güncellenmeli.
+        $existingSha = $null
+        try {
+            $existing = Invoke-Gh -Method 'GET' -Uri "https://api.github.com/repos/$Owner/winget-pkgs/contents/$path`?ref=$targetBranch"
+            if ($existing -and $existing.sha) { $existingSha = $existing.sha }
+        } catch { $existingSha = $null }
+
+        $payload = @{ message = "New package: $Publisher.$Package $Version"; content = $b64; branch = $targetBranch }
+        if ($existingSha) { $payload['sha'] = $existingSha }
+        Invoke-Gh -Method 'PUT' -Uri "https://api.github.com/repos/$Owner/winget-pkgs/contents/$path" -Body $payload | Out-Null
     }
 
     Say "pull request açılıyor"
     $pr = Invoke-Gh -Method 'POST' -Uri 'https://api.github.com/repos/microsoft/winget-pkgs/pulls' -Body @{
         title = "New package: $Publisher.$Package $Version"
-        head  = "$Owner`:$Branch"
+        head  = "$Owner`:$targetBranch"
         base  = 'master'
         body  = @"
-RustGamer öğrenci CLI'sı winget deposuna ekleniyor.
+RustGamer student CLI added to the winget community repository.
 
-* Paket: ``$Publisher.$Package $Version``
-* Kurulum: ``winget install --id $Publisher.$Package -e``
-* Kaynak: $repoUrl
+* Package: ``$Publisher.$Package $Version``
+* Install: ``winget install --id $Publisher.$Package -e``
+* Source: $repoUrl
+* Manifest files: version, installer, defaultLocale (en-US) and locale (tr-TR)
 "@
     }
     Say "PR: $($pr.html_url)"

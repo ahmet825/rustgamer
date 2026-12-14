@@ -1,7 +1,7 @@
 //! Menzil (level) tanımları.
 //!
 //! Her menzil, düz metin olarak yazılmış bir labirenttir. Metindeki karakterler
-//! [`crate::grid::Maze::parse_with_starts`] tarafından okunur.
+//! [`crate::maze::Maze::parse_with_starts`] tarafından okunur.
 //!
 //! Karakter sözlüğü:
 //!
@@ -19,7 +19,8 @@
 //! | `T` | Clyde (turuncu) başlangıç noktası |
 //! | ` ` | boş koridor |
 
-use crate::grid::{GridPos, Maze, MazeError};
+use crate::grid::GridPos;
+use crate::maze::{Maze, MazeError};
 
 /// Klasik arcade Pacman labirenti: 28 sütun, 31 satır.
 ///

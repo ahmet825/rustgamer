@@ -1,14 +1,17 @@
-//! Oyun döngüsü: adım orkestrasyonu, çarpışmalar, canlar ve menzil geçişi.
+//! Oyun döngüsü: adım orkestrasyonu.
+//!
+//! `Game` ince bir sarmalayıcıdır; tüm durum [`crate::world::World`] içinde
+//! yaşar. `step` bu durumu bir tik ilerletir ve adımda gerçekleşen olayları
+//! döndürür.
 
 use crate::ai::move_ghosts;
+use crate::collision::{check_level_complete, resolve_collisions};
 use crate::direction::Direction;
 use crate::entities::GhostMode;
-use crate::movement::{add_score, move_pacman, GHOST_POINTS};
+use crate::movement::move_pacman;
 use crate::world::{Event, Phase, World};
 
 /// Oyunun tam durumunu taşıyan cephe (facade).
-///
-/// `Game` ince bir sarmalayıcıdır; tün durum [`World`] içinde yaşar.
 #[derive(Debug, Clone)]
 pub struct Game {
     world: World,
@@ -112,67 +115,5 @@ impl std::ops::Deref for Game {
 
     fn deref(&self) -> &World {
         &self.world
-    }
-}
-
-/// Çarpışmaları çözer.
-///
-/// Korku modundaki hayalet yenir (200 puan). Evine dönmeye çalışan hayalet
-/// dokunmaz. Diğer durumlarda Pacman bir can kaybeder; canlar biterse oyun
-/// biter, kalmışsa konumlar başlangıca döner.
-pub fn resolve_collisions(world: &mut World, events: &mut Vec<Event>) {
-    let pacman_pos = world.pacman.pos;
-    for index in 0..world.ghosts.len() {
-        if world.ghosts[index].pos != pacman_pos {
-            continue;
-        }
-        match world.ghosts[index].mode {
-            GhostMode::Frightened => {
-                world.ghosts[index].mode = GhostMode::Eaten;
-                add_score(world, GHOST_POINTS, events);
-                events.push(Event::GhostEaten {
-                    ghost: index,
-                    points: GHOST_POINTS,
-                });
-            }
-            GhostMode::Eaten => {}
-            _ => {
-                world.lives = world.lives.saturating_sub(1);
-                events.push(Event::PacmanDied {
-                    remaining_lives: world.lives,
-                });
-                if world.lives == 0 {
-                    world.phase = Phase::GameOver;
-                    events.push(Event::GameOver);
-                } else {
-                    world.reset_positions();
-                }
-                return;
-            }
-        }
-    }
-}
-
-/// Menzilde toplanacak bir şey kalmadıysa sonraki menzile geçilir.
-///
-/// Son menzil de bittiyse oyun kazanılmış olur.
-pub fn check_level_complete(world: &mut World, events: &mut Vec<Event>) {
-    if world.maze.collectibles_remaining() > 0 {
-        return;
-    }
-
-    events.push(Event::LevelComplete {
-        level_index: world.level_index,
-    });
-
-    if world.level_index + 1 < world.level_count() {
-        world.level_index += 1;
-        world.load_level();
-        events.push(Event::LevelStarted {
-            level_index: world.level_index,
-        });
-    } else {
-        world.phase = Phase::Victory;
-        events.push(Event::Victory);
     }
 }
