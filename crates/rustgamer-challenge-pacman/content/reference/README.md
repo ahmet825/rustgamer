@@ -1,7 +1,7 @@
 # RustGamer — Klasik Pacman (Referans Uygulama)
 
 Bu klasör, "Klasik Pacman" coding challenge'ının **çalışan referans
-çözümüdür**: altı bölümün tüm görevleri doğru uygulanmış hâlde bulunur.
+çözümüdür**: on bir bölümün tüm görevleri doğru uygulanmış hâlde bulunur.
 Bölümlerin gizli testleri (`tests/chapter_NN.rs`) bu proje karşısında geçer.
 
 ## Çalıştırma
@@ -19,15 +19,20 @@ Harici bağımlılık yoktur; yalnızca Rust standart kütüphanesi kullanılır
 | Modül | Sorumluluk |
 |---|---|
 | `direction` | `Direction` tipi: eksen deltaları, ters yön kontrolü |
-| `grid` | `GridPos`, `Tile`, `Maze`: metin labirentinin çözümlenmesi, tünel sarması |
+| `grid` | `GridPos`, `Tile`: koordinatlar ve karo tipleri |
+| `maze` | `Maze`, `MazeError`: metin labirentinin çözümlenmesi |
+| `maze_ops` | `Maze` metotları: karo sorgulama, yürünebilirlik, tünel sarması |
 | `entities` | `Pacman`, `Ghost`, `GhostMode`, `GhostPersonality` |
 | `level` | `Level` / `LevelSet`: klasik 28×31 labirent ve menzil parametreleri |
 | `rng` | Deterministik sözde rastgele sayı üreteci (SplitMix64 + xorshift64*) |
 | `world` | `World`, `Phase`, `Event`: oyunun değişken durumu |
 | `policy` | `Policy` trait'i, `GreedyPolicy`, `RandomPolicy` |
-| `movement` | Pacman'ın hareketi, yem toplama, puanlama, ekstra can |
-| `ai` | Hayalet hedefleri, yön seçimi, korku modu |
-| `game` | `Game`: adım orkestrasyonu, çarpışmalar, menzil geçişi, zafer |
+| `fright` | Korku modu: güçlendirici yemin hayaletleri korkutması |
+| `scoring` | Yem toplama, puan ekleme, ekstra can |
+| `movement` | Pacman'ın ızgarada ilerlemesi |
+| `ai` | Hayalet hedefleri, yön seçimi, hayalet hareketi |
+| `collision` | Çarpışmalar, can kaybı, menzil geçişi, zafer |
+| `game` | `Game`: tik ilerletme ve olay üretimi |
 
 ## Klasik Pacman kuralları
 

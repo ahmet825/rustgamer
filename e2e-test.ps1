@@ -101,10 +101,9 @@ try {
     Push-Location $cloneDir
     git pull --rebase 2>&1 | Out-Null
     $hasGrid = Test-Path (Join-Path $cloneDir 'src\grid.rs')
-    $hasLevel = Test-Path (Join-Path $cloneDir 'src\level.rs')
     Pop-Location
-    Say "src/grid.rs geldi mi: $hasGrid   src/level.rs geldi mi: $hasLevel"
-    if (-not $hasGrid -or -not $hasLevel) { throw "ch02 dosyalari gelmedi!" }
+    Say "src/grid.rs geldi mi: $hasGrid"
+    if (-not $hasGrid) { throw "ch02 dosyalari gelmedi!" }
 
     # --- ping artigi "yeni bolum hazir" demeli ---
     Say "CLI ping (yeni bolum durumu)"
@@ -118,8 +117,6 @@ try {
     Say "ch02 cozumu yaziliyor"
     Copy-Item (Join-Path $root 'crates\rustgamer-challenge-pacman\content\reference\src\grid.rs') `
               (Join-Path $cloneDir 'src\grid.rs') -Force
-    Copy-Item (Join-Path $root 'crates\rustgamer-challenge-pacman\content\reference\src\level.rs') `
-              (Join-Path $cloneDir 'src\level.rs') -Force
     Push-Location $cloneDir
     & (Join-Path $bin 'rustgamer-cli.exe') --server $server submit 2>&1 | Select-Object -Last 4
     $submitExit2 = $LASTEXITCODE
@@ -130,6 +127,31 @@ try {
     Say "gecilen: $($status2.passed_count)/$($status2.total_chapters), aktif: $($status2.current_chapter)"
     if ($status2.passed_count -lt 2) { throw "ch02 gecmedi!" }
     if ($status2.current_chapter -ne 'ch03') { throw "ch03 acilmadi!" }
+
+    # --- ch03 dosyalari gelsin (maze stub + level given) ---
+    Say "git pull (ch03 dosyalari)"
+    Push-Location $cloneDir
+    git pull --rebase 2>&1 | Out-Null
+    $hasMaze = Test-Path (Join-Path $cloneDir 'src\maze.rs')
+    $hasLevel = Test-Path (Join-Path $cloneDir 'src\level.rs')
+    Pop-Location
+    Say "src/maze.rs geldi mi: $hasMaze   src/level.rs geldi mi: $hasLevel"
+    if (-not $hasMaze -or -not $hasLevel) { throw "ch03 dosyalari gelmedi!" }
+
+    # --- ch03 cozumu ---
+    Say "ch03 cozumu yaziliyor"
+    Copy-Item (Join-Path $root 'crates\rustgamer-challenge-pacman\content\reference\src\maze.rs') `
+              (Join-Path $cloneDir 'src\maze.rs') -Force
+    Push-Location $cloneDir
+    & (Join-Path $bin 'rustgamer-cli.exe') --server $server submit 2>&1 | Select-Object -Last 4
+    $submitExit3 = $LASTEXITCODE
+    Pop-Location
+    if ($submitExit3 -ne 0) { throw "ch03 submit basarisiz" }
+
+    $status3 = Invoke-RestMethod -Uri "$server/api/v1/enrollments/$($enroll.enrollment_id)" -Headers $headers
+    Say "gecilen: $($status3.passed_count)/$($status3.total_chapters), aktif: $($status3.current_chapter)"
+    if ($status3.passed_count -lt 3) { throw "ch03 gecmedi!" }
+    if ($status3.current_chapter -ne 'ch04') { throw "ch04 acilmadi!" }
 
     # --- arayuzde winget kurulum linki ---
     Say "arayuz: winget kurulum linki"

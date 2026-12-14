@@ -50,6 +50,12 @@ pub struct FileEntry {
     pub source: String,
     /// Repoya yazılacak hedef yol.
     pub target: String,
+    /// Bu dosya öğrencinin bu bölümde yazacağı görevli dosya mı?
+    ///
+    /// `true` olan dosyalar bölümün stub'larıdır; öğrenci bunları düzenler.
+    /// `false` (varsayılan) olanlar platformun hazır verdiği dosyalardır.
+    #[serde(default)]
+    pub task: bool,
 }
 
 /// Manifest içindeki bölüm tanımı.
@@ -110,6 +116,8 @@ pub struct Chapter {
     pub tests_source: String,
     /// Bölümün repoya yazılacak dosyaları (hedef yol -> içerik).
     pub files: Vec<(String, String)>,
+    /// Öğrencinin bu bölümde yazacağı görevli dosyaların hedef yolları.
+    pub task_files: Vec<String>,
 }
 
 impl Chapter {
@@ -176,8 +184,12 @@ impl Catalog {
         let mut chapters = Vec::new();
         for entry in &manifest.chapters {
             let mut files = Vec::new();
+            let mut task_files = Vec::new();
             for file in &entry.files {
                 files.push((file.target.clone(), read_file(&root, &file.source)?));
+                if file.task {
+                    task_files.push(file.target.clone());
+                }
             }
             chapters.push(Chapter {
                 id: entry.id.clone(),
@@ -187,6 +199,7 @@ impl Catalog {
                 instructions: read_file(&root, &entry.instructions)?,
                 tests_source: read_file(&root, &entry.tests)?,
                 files,
+                task_files,
             });
         }
 

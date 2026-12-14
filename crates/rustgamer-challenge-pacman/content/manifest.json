@@ -22,7 +22,7 @@
       "files": [
         { "source": "chapters/ch01/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch01/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch01/stub/direction.rs", "target": "src/direction.rs" }
+        { "source": "chapters/ch01/stub/direction.rs", "target": "src/direction.rs", "task": true }
       ]
     },
     {
@@ -35,7 +35,7 @@
       "files": [
         { "source": "chapters/ch02/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch02/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch02/stub/grid.rs", "target": "src/grid.rs" }
+        { "source": "chapters/ch02/stub/grid.rs", "target": "src/grid.rs", "task": true }
       ]
     },
     {
@@ -48,7 +48,7 @@
       "files": [
         { "source": "chapters/ch03/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch03/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch03/stub/maze.rs", "target": "src/maze.rs" },
+        { "source": "chapters/ch03/stub/maze.rs", "target": "src/maze.rs", "task": true },
         { "source": "chapters/ch03/given/level.rs", "target": "src/level.rs" }
       ]
     },
@@ -62,7 +62,7 @@
       "files": [
         { "source": "chapters/ch04/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch04/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch04/stub/maze_ops.rs", "target": "src/maze_ops.rs" }
+        { "source": "chapters/ch04/stub/maze_ops.rs", "target": "src/maze_ops.rs", "task": true }
       ]
     },
     {
@@ -75,7 +75,7 @@
       "files": [
         { "source": "chapters/ch05/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch05/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch05/stub/entities.rs", "target": "src/entities.rs" },
+        { "source": "chapters/ch05/stub/entities.rs", "target": "src/entities.rs", "task": true },
         { "source": "chapters/ch05/given/policy.rs", "target": "src/policy.rs" },
         { "source": "chapters/ch05/given/world.rs", "target": "src/world.rs" }
       ]
@@ -90,7 +90,7 @@
       "files": [
         { "source": "chapters/ch06/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch06/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch06/stub/fright.rs", "target": "src/fright.rs" }
+        { "source": "chapters/ch06/stub/fright.rs", "target": "src/fright.rs", "task": true }
       ]
     },
     {
@@ -103,7 +103,7 @@
       "files": [
         { "source": "chapters/ch07/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch07/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch07/stub/scoring.rs", "target": "src/scoring.rs" }
+        { "source": "chapters/ch07/stub/scoring.rs", "target": "src/scoring.rs", "task": true }
       ]
     },
     {
@@ -116,7 +116,7 @@
       "files": [
         { "source": "chapters/ch08/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch08/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch08/stub/movement.rs", "target": "src/movement.rs" }
+        { "source": "chapters/ch08/stub/movement.rs", "target": "src/movement.rs", "task": true }
       ]
     },
     {
@@ -129,7 +129,7 @@
       "files": [
         { "source": "chapters/ch09/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch09/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch09/stub/ai.rs", "target": "src/ai.rs" }
+        { "source": "chapters/ch09/stub/ai.rs", "target": "src/ai.rs", "task": true }
       ]
     },
     {
@@ -142,7 +142,7 @@
       "files": [
         { "source": "chapters/ch10/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch10/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch10/stub/collision.rs", "target": "src/collision.rs" }
+        { "source": "chapters/ch10/stub/collision.rs", "target": "src/collision.rs", "task": true }
       ]
     },
     {
@@ -155,7 +155,7 @@
       "files": [
         { "source": "chapters/ch11/lib.rs", "target": "src/lib.rs" },
         { "source": "chapters/ch11/main.rs", "target": "src/main.rs" },
-        { "source": "chapters/ch11/stub/game.rs", "target": "src/game.rs" }
+        { "source": "chapters/ch11/stub/game.rs", "target": "src/game.rs", "task": true }
       ]
     }
   ]

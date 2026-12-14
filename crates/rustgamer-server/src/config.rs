@@ -57,6 +57,8 @@ impl Config {
             gh_package_id: env_string("RUSTGAMER_GH_WINGET_ID", "GitHub.cli"),
             git_package_id: env_string("RUSTGAMER_GIT_WINGET_ID", "Git.Git"),
             rust_package_id: env_string("RUSTGAMER_RUST_WINGET_ID", "Rustlang.Rustup"),
+            dist_dir: env_path("RUSTGAMER_DIST_DIR", Path::new("dist")),
+            public_url: env_string("RUSTGAMER_PUBLIC_URL", "http://127.0.0.1:8787"),
         }
     }
 }

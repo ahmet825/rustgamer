@@ -1,16 +1,21 @@
 # RustGamer — Klasik Pacman Coding Challenge
 
 Arcade Pacman'ın oyun mantığını sıfırdan Rust ile yazacaksın. Challenge
-altı bölümden oluşur; her bölüm bir sonrakini açar.
+on bir bölümden oluşur; her bölüm bir sonrakini açar.
 
 | Bölüm | Konu | Yazacağın dosya |
 |---|---|---|
 | 1 | Yönler | `src/direction.rs` |
-| 2 | Labirent | `src/grid.rs` |
-| 3 | Varlıklar | `src/entities.rs` |
-| 4 | Hareket ve Puanlama | `src/movement.rs` |
-| 5 | Hayaletler | `src/ai.rs` |
-| 6 | Oyun Döngüsü | `src/game.rs` |
+| 2 | Izgara | `src/grid.rs` |
+| 3 | Labirent Okuma | `src/maze.rs` |
+| 4 | Labirent Gezinme | `src/maze_ops.rs` |
+| 5 | Varlıklar | `src/entities.rs` |
+| 6 | Korku Modu | `src/fright.rs` |
+| 7 | Puanlama | `src/scoring.rs` |
+| 8 | Hareket | `src/movement.rs` |
+| 9 | Hayalet Zekâsı | `src/ai.rs` |
+| 10 | Çarpışma ve Zafer | `src/collision.rs` |
+| 11 | Oyun Döngüsü | `src/game.rs` |
 
 ## Kurulum
 

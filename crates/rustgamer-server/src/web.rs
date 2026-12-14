@@ -521,9 +521,12 @@ async fn chapter_page(
             .iter()
             .map(|file| format!("<span class=\"file-chip\">{}</span>", esc(file)))
             .collect::<String>();
-        format!(
-            "<div class=\"files\"><span class=\"files-label\">D&uuml;zenleyeceğin dosyalar:</span>{chips}</div>"
-        )
+        let label = if task_files.len() == 1 {
+            "D&uuml;zenleyeceğin dosya:"
+        } else {
+            "D&uuml;zenleyeceğin dosyalar:"
+        };
+        format!("<div class=\"files\"><span class=\"files-label\">{label}</span>{chips}</div>")
     };
 
     let body = render(
@@ -551,24 +554,10 @@ async fn chapter_page(
 
 /// Bölümün öğrencinin düzenleyeceği dosyaları.
 ///
-/// `lib.rs` ve `main.rs` modül bağlantısı olduğu için atlanır; geriye
-/// başka dosya kalmazsa tüm dosyalar listelenir.
+/// Manifest'te `task` olarak işaretlenen dosyalardır; platformun hazır verdiği
+/// (`given/`) dosyalar listede yer almaz.
 fn chapter_task_files(chapter: &Chapter) -> Vec<String> {
-    let all: Vec<String> = chapter
-        .files
-        .iter()
-        .map(|(target, _)| target.clone())
-        .collect();
-    let task: Vec<String> = all
-        .iter()
-        .filter(|target| target.as_str() != "src/lib.rs" && target.as_str() != "src/main.rs")
-        .cloned()
-        .collect();
-    if task.is_empty() {
-        all
-    } else {
-        task
-    }
+    chapter.task_files.clone()
 }
 
 /// Bölüm sayfasının altındaki önceki/sonraki gezinme çubuğu.

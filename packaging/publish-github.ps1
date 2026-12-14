@@ -235,6 +235,17 @@ if (-not $SkipPr) {
     }
 
     Say "pull request açılıyor"
+    # Aynı daldan açılmış PR varsa yenisi açılmaz.
+    $existingPr = $null
+    try {
+        $existingPr = Invoke-Gh -Method 'GET' -Uri "https://api.github.com/repos/microsoft/winget-pkgs/pulls?state=all&head=$Owner%3A$targetBranch&per_page=5"
+    } catch { $existingPr = $null }
+    if ($existingPr -and @($existingPr).Count -gt 0) {
+        Say "PR zaten var: $($existingPr[0].html_url)"
+        Say "tamam"
+        return
+    }
+
     $pr = Invoke-Gh -Method 'POST' -Uri 'https://api.github.com/repos/microsoft/winget-pkgs/pulls' -Body @{
         title = "New package: $Publisher.$Package $Version"
         head  = "$Owner`:$targetBranch"

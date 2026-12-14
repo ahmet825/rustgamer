@@ -18,7 +18,7 @@ Kullanıcı sayfaya girer
 | Web sunucusu | `crates/rustgamer-server` | axum tabanlı sayfalar + JSON API, oturum, kayıt, değerlendirme |
 | Öğrenci CLI | `crates/rustgamer-cli` | `login`, `download` (tek seferlik), `ping`, `submit`, `status`, `whoami`, `logout`, `doctor` |
 | Sistem CLI | `crates/rustgamer-admin` | Repoyu kurar/push eder/klonlar (`gh` veya yerel git remote) |
-| Challenge içeriği | `crates/rustgamer-challenge-pacman` | Starter kod, 6 bölüm, gizli unit testler, referans çözüm |
+| Challenge içeriği | `crates/rustgamer-challenge-pacman` | Starter kod, 11 bölüm, gizli unit testler, referans çözüm |
 | Paylaşılan modeller | `crates/rustgamer-core` | Domain modelleri ve API sözleşmeleri |
 
 ## Kurulum
@@ -174,11 +174,20 @@ rustgamer --json status | ConvertFrom-Json
 | # | Bölüm | Kapsam |
 |---|---|---|
 | 1 | Yönler | `Direction` ve temel yön mantığı |
-| 2 | Labirent | `GridPos`, `Tile`, `Maze` — metin labirentinin ayrıştırılması |
-| 3 | Varlıklar | `Pacman`, `Ghost`, hayalet kişilikleri |
-| 4 | Hareket ve Puanlama | Pacman'ın ilerlemesi, yem toplama, puanlama |
-| 5 | Hayaletler | Hayalet AI'sı, scatter/chase, korku modu |
-| 6 | Oyun Döngüsü | `Game::step`, çarpışmalar, canlar, zafer |
+| 2 | Izgara | `GridPos`, `Tile` — koordinatlar ve karo tipleri |
+| 3 | Labirent Okuma | Metin labirentinin ayrıştırılması (`Maze::parse`) |
+| 4 | Labirent Gezinme | Karo sorgulama, yürünebilirlik ve tünel sarması (`maze_ops`) |
+| 5 | Varlıklar | `Pacman`, `Ghost`, hayalet kişilikleri |
+| 6 | Korku Modu | Güçlendirici yemin hayaletleri korkutması |
+| 7 | Puanlama | Yem toplama, puan ekleme, ekstra hayat |
+| 8 | Hareket | Pacman'ın ızgarada ilerlemesi |
+| 9 | Hayalet Zekâsı | Hedef seçimi, yön kararı, hayalet hareketi |
+| 10 | Çarpışma ve Zafer | Can kaybı, hayalet yeme, menzil geçişi |
+| 11 | Oyun Döngüsü | `Game::step` — tik ilerletme ve olay üretimi |
+
+Her bölüm tek bir kaynak dosyaya karşılık gelir ve bir öncekinin üstüne
+biner; bu yüzden her bölüm tek başına, birkaç dakikada tamamlanabilecek
+küçüklüktedir.
 
 Her bölümün gizli test dosyası platformda saklanır ve `submit` sırasında
 öğrencinin reposunun klonuna eklenerek `cargo test` ile çalıştırılır.
@@ -201,12 +210,14 @@ davranışı bilir; testler reposunda bulunmaz.
 
 | Betik | Ne yapar |
 |---|---|
-| `e2e-test.ps1` | Sunucuyu açar, kullanıcı kaydeder, challenge'a kaydeder (repo kurulur), CLI ile indirir, ping atar, iki bölümü çözüp gönderir, bölüm açılışını doğrular |
+| `e2e-test.ps1` | Sunucuyu açar, kullanıcı kaydeder, challenge'a kaydeder (repo kurulur), CLI ile indirir, ping atar, üç bölümü çözüp gönderir, bölüm açılışını doğrular |
 | `verify-starters.ps1` | Her bölümün başlangıç durumunun derlendiğini ve smoke testinin geçtiğini doğrular |
+| `verify-chapters.ps1` | Bölüm başlangıç durumlarını **ve** gizli testlerin referans çözümle geçtiğini doğrular |
 
 ```powershell
 .\e2e-test.ps1
 .\verify-starters.ps1
+.\verify-chapters.ps1
 ```
 
 ## Challenge içeriğinin doğrulanması
@@ -221,7 +232,7 @@ content/
   reference/         bölümlerin tamamını çalışan referans uygulama
 ```
 
-* `reference/` + her bölümün `tests.rs` dosyası → **76 gizli testin tamamı geçer**.
+* `reference/` + her bölümün `tests.rs` dosyası → **120 gizli testin tamamı geçer**.
 * Her bölümün başlangıç durumu (`project/` + o ana kadarki stub'lar) hatasız
   derlenir ve görünür `tests/smoke.rs` testini geçer; ilgili bölümün gizli
   testleri ise **başarısız** olur (stub'lar `todo!()`).
